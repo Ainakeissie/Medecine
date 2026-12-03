@@ -26,6 +26,12 @@
         <param-value>.jsp</param-value>
     </context-param>
 
+    <!-- Serve static resources (CSS, JS, images) via Tomcat's default servlet -->
+    <servlet-mapping>
+        <servlet-name>default</servlet-name>
+        <url-pattern>/static/*</url-pattern>
+    </servlet-mapping>
+
     <servlet>
         <servlet-name>FrontController</servlet-name>
         <servlet-class>aina.servlet.FrontControllerServlet</servlet-class>

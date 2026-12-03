@@ -60,4 +60,18 @@ public class PatientController {
         mav.addValue("liste_patient", context.getBean(PatientRepository.class).findAll());
         return mav;
     }
+    
+    @UrlMapping (value = "/api/patients/{id}/", method = "GET")
+    public Patient getPatientById(Long id, ApplicationContext context) {
+        return context.getBean(PatientRepository.class).findById(id).orElse(null);
+    }
+
+    @UrlMapping (value = "/fiche/patients", method = "GET")
+    public ModAndView getById(Long id, ApplicationContext context) {
+        Patient patient = context.getBean(PatientRepository.class).findById(id).orElse(null);
+        ModAndView mav = new ModAndView();
+        mav.setView("patient-fiche");
+        mav.addValue("patient", patient);
+        return mav;
+    }
 }
