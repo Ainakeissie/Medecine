@@ -70,6 +70,12 @@
             <artifactId>postgresql</artifactId>
             <scope>runtime</scope>
         </dependency>
+        <!-- Client Java pour communiquer avec RabbitMQ -->
+        <dependency>
+            <groupId>com.rabbitmq</groupId>
+            <artifactId>amqp-client</artifactId>
+            <version>5.38.0</version>
+        </dependency>
 
         <!-- Base de tests, uniquement pour les futurs tests automatisés. -->
         <dependency>

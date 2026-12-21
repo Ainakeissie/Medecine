@@ -22,7 +22,7 @@ class Program
 
         foreach (Patient p in patients)
         {
-            string qrCode_contenu = $"http://localhost:77/patient/[{p.id}]";
+            string qrCode_contenu = $"http://172.20.10.5:8081/patient/{p.id}";
             QRCodeGenerator generateur = new QRCodeGenerator();
             QRCodeData données = generateur.CreateQrCode(
                 qrCode_contenu, QRCodeGenerator.ECCLevel.Q

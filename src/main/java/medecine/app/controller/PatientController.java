@@ -6,6 +6,7 @@ import aina.annotation.Json;
 import aina.annotation.MonController;
 import aina.annotation.UrlMapping;
 import aina.util.ModAndView;
+import medecine.app.messaging.PatientMessageProducer;
 import medecine.app.model.Patient;
 import medecine.app.repository.PatientRepository;
 import org.springframework.context.ApplicationContext;
@@ -29,11 +30,19 @@ public class PatientController {
 
     @UrlMapping(value = "/api/patients", method = "POST")
     public ModAndView save(Patient patient, ApplicationContext context) {
-        context.getBean(PatientRepository.class).save(patient);
+        boolean nouveauPatient = patient.getId() == null;
+        Patient patientEnregistre = context.getBean(PatientRepository.class).save(patient);
+
+        if (nouveauPatient) {
+            PatientMessageProducer.envoyerMessage(
+                "{\"id_patient\":" + patientEnregistre.getId() + "}"
+            );
+        }
+
         ModAndView mav = new ModAndView();
         mav.setView("patient-liste");
         mav.addValue("liste_patient", context.getBean(PatientRepository.class).findAll());
-        mav.addValue("id_patient", patient.getId());
+        mav.addValue("id_patient", patientEnregistre.getId());
         return mav;
     }
 
@@ -63,6 +72,7 @@ public class PatientController {
     }
     
     @UrlMapping (value = "/api/patient/fiche", method = "GET")
+    @Json
     public Patient getPatientById(Long id, ApplicationContext context) {
         return context.getBean(PatientRepository.class).findById(id).orElse(null);
     }

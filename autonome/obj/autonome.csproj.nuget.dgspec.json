@@ -48,6 +48,10 @@
             "QRCoder": {
               "target": "Package",
               "version": "[1.9.0, )"
+            },
+            "RabbitMQ.Client": {
+              "target": "Package",
+              "version": "[7.3.0, )"
             }
           },
           "imports": [

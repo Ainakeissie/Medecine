@@ -21,3 +21,5 @@
 /home/aina/S5/INF305_CLUSTER/Medecine/autonome/obj/Debug/net10.0/autonome.pdb
 /home/aina/S5/INF305_CLUSTER/Medecine/autonome/obj/Debug/net10.0/autonome.genruntimeconfig.cache
 /home/aina/S5/INF305_CLUSTER/Medecine/autonome/obj/Debug/net10.0/ref/autonome.dll
+/home/aina/S5/INF305_CLUSTER/Medecine/autonome/bin/Debug/net10.0/RabbitMQ.Client.dll
+/home/aina/S5/INF305_CLUSTER/Medecine/autonome/bin/Debug/net10.0/System.Threading.RateLimiting.dll
