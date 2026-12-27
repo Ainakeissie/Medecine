@@ -32,10 +32,10 @@ public class HomeController {
     }
 
     @UrlMapping(value = "/login", method = "POST")
-    public ModAndView login(String username, String password, ApplicationContext context, AppSession session) {
+    public ModAndView login(String username, String password, Long roleId, ApplicationContext context, AppSession session) {
         List<Utilisateur> utilisateurs = context.getBean(UtilisateurRepository.class).findAll();
         for (Utilisateur utilisateur : utilisateurs) {
-            if (utilisateur.getLogin().equals(username) && utilisateur.getPassword().equals(password)) {
+            if (utilisateur.getLogin().equals(username) && utilisateur.getPassword().equals(password) && utilisateur.getRole() != null && utilisateur.getRole().getId().equals(roleId)) {
                 session.addSessionData("user", utilisateur);
                 ModAndView mav = new ModAndView();
                 mav.setView("patient-liste");

@@ -39,6 +39,10 @@
             <h2>MedCare</h2>
         </a>
         <div class="nav-actions">
+            <a href="${pageContext.request.contextPath}/consultations" class="btn btn-accent btn-sm">
+                <i class="fas fa-stethoscope"></i>
+                Consultations
+            </a>
             <a href="${pageContext.request.contextPath}/nouveauPatient" class="btn btn-primary btn-sm">
                 <i class="fas fa-plus"></i>
                 Nouveau patient
@@ -153,14 +157,15 @@
                     %>
                     <tr>
                         <td data-label="Patient">
-                    <a href="${pageContext.request.contextPath}/fiche/patients?id=<%= p.getId() %>">
-                            <div class="patient-name">
-                                <div class="patient-avatar <%= avatarClass %>"><%= initials %></div>
-                                <div>
-                                    <strong style="color: var(--gray-800);"><%= p.getNom() %></strong><br>
-                                    <small style="color: var(--gray-500);"><%= p.getPrenom() %></small>
+                            <a class="patient-row-link" href="${pageContext.request.contextPath}/fiche/patients?id=<%= p.getId() %>">
+                                <div class="patient-name">
+                                    <div class="patient-avatar <%= avatarClass %>"><%= initials %></div>
+                                    <div>
+                                        <strong style="color: var(--gray-800);"><%= p.getNom() %></strong><br>
+                                        <small style="color: var(--gray-500);"><%= p.getPrenom() %></small>
+                                    </div>
                                 </div>
-                            </div>
+                            </a>
                         </td>
                         <td data-label="Date naissance">
                             <i class="fas fa-calendar-alt" style="color: var(--gray-400); margin-right: 0.4rem;"></i>
@@ -187,7 +192,6 @@
                                     <i class="fas fa-trash-alt"></i>
                                 </a>
                             </div>
-                    </a>
                         </td>
                     </tr>
                     <%

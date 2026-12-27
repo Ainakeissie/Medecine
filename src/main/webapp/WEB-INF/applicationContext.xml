@@ -55,4 +55,6 @@
     <tx:annotation-driven transaction-manager="transactionManager"/>
     <jpa:repositories base-package="medecine.app.repository" entity-manager-factory-ref="entityManagerFactory"
                       transaction-manager-ref="transactionManager"/>
+
+    <bean id="statutService" class="medecine.app.service.StatutService"/>
 </beans>
